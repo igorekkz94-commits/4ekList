@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Журнал учёта оборудования — Тангай.рф</title>
+  <title>Журнал учёта оборудования — Тангай.рf</title>
   <style>
     :root {
       --red: #9E1F24;
@@ -25,13 +25,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--sand);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 50px;
     }
     #err-banner {
       display: none;
       background: var(--bad);
       color: #fff;
-      padding: 10px 14px;
+      padding: 12px 16px;
       font-size: 13px;
       font-weight: 600;
       word-break: break-word;
@@ -39,38 +39,38 @@
     .header {
       background: var(--pine);
       color: #fff;
-      padding: 12px 14px 10px;
+      padding: 14px 16px;
     }
     .header-top {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
     .logo-box {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       background: var(--red);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 22px;
       flex-shrink: 0;
     }
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.4px; line-height: 1.1; }
-    .brand-sub { font-size: 12px; color: #CFD8D6; margin-top: 2px; }
+    .brand-title { font-size: 19px; font-weight: 800; letter-spacing: 0.4px; line-height: 1.1; }
+    .brand-sub { font-size: 12px; color: #CFD8D6; margin-top: 3px; }
     .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
       flex-wrap: wrap;
     }
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
+      gap: 6px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -82,12 +82,12 @@
       background: var(--red);
       color: #fff;
       cursor: pointer;
-      padding: 6px 12px;
+      padding: 7px 14px;
     }
     .badge-role:active { background: var(--red-dark); }
     .nav {
       background: var(--red);
-      padding: 8px 10px;
+      padding: 10px 12px;
     }
     .nav-in {
       display: flex;
@@ -102,7 +102,7 @@
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 9px 14px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -115,21 +115,21 @@
     .container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 12px;
+      padding: 16px 12px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
     .card-title {
       font-size: 16px;
       font-weight: 700;
       color: var(--pine);
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -138,10 +138,1058 @@
     }
     .empty-box {
       text-align: center;
-      padding: 28px 16px;
+      padding: 32px 20px;
       border: 2px dashed var(--border);
       border-radius: 14px;
       background: #FAF8F3;
     }
     .empty-box h3 { margin: 0 0 8px; color: var(--pine); }
-    .empty-box p { margin: 0 0 16px; font-size: 14px; color: var(--muted); line-height:
+    .empty-box p { margin: 0 0 16px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-pine { background: var(--pine); color: #fff; }
+    .btn-ghost { background: #EFECE4; color: var(--pine); border: 1px solid var(--border); }
+    .btn-bad { background: #FDECEC; color: var(--bad); border: 1px solid #F5C2C2; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 4px 0 5px;
+    }
+    .row-2 { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+    .row-3 { display: grid; gap: 8px; grid-template-columns: 1fr 1fr 1fr; }
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #EAE4D7;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #FAF8F3;
+    }
+    .list-item-main { min-width: 0; }
+    .list-item-title { font-weight: 700; font-size: 14px; color: var(--pine); }
+    .list-item-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .subtabs { display: flex; gap: 8px; margin: 12px 0; }
+    .subtab {
+      flex: 1;
+      padding: 9px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #F4F0E6;
+      color: var(--pine);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .subtab.active { background: var(--pine); color: #fff; border-color: var(--pine); }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid #EAE4D7;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #FAF8F3;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      flex-shrink: 0;
+      accent-color: var(--red);
+    }
+    .check-text { font-size: 14px; line-height: 1.35; }
+    .status-pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill-ok { background: #E6F4EA; color: var(--ok); }
+    .pill-warn { background: #FEF3C7; color: var(--warn); }
+    .pill-bad { background: #FDECEC; color: var(--bad); }
+    .photo-preview { max-width: 100%; max-height: 240px; border-radius: 10px; border: 1px solid var(--border); margin: 10px 0; display: block; }
+    .footer { text-align: center; font-size: 12px; color: #CFD8D6; background: var(--pine); padding: 14px; margin-top: 28px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; border-radius: 14px; padding: 18px; width: 100%; max-width: 380px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+    .modal h3 { margin: 0 0 12px; color: var(--pine); font-size: 17px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .modal-actions .btn { flex: 1; }
+    .muted { color: var(--muted); font-size: 12px; }
+    @media print { .nav, .header-actions, .no-print, .footer { display: none !important; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
+  </style>
+</head>
+<body>
+
+<div id="err-banner"></div>
+
+<header class="header">
+  <div class="header-top">
+    <div class="logo-box">☕</div>
+    <div>
+      <div class="brand-title">ТАНГАЙ.РФ</div>
+      <div class="brand-sub">Журнал учёта оборудования (ИП Тангаев)</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span id="js-badge" class="badge badge-ok">JS OK</span>
+    <button id="role-btn" class="badge badge-role" type="button">🔒 Войти как собственник</button>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-in" id="nav-tabs">
+    <button class="tab active" data-tab="shifts" type="button">🕒 Смены</button>
+    <button class="tab" data-tab="maintenance" type="button">🛠 ТО</button>
+    <button class="tab" data-tab="history" type="button">🗂 История</button>
+    <button class="tab" data-tab="report" type="button">📊 Отчёт</button>
+    <button class="tab" data-tab="settings" type="button">⚙️ Настройки</button>
+  </div>
+</nav>
+
+<main class="container" id="app"></main>
+
+<footer class="footer" id="footer-info">Тангай.рф · Локальное хранение</footer>
+
+<div class="modal-backdrop" id="pin-modal">
+  <div class="modal">
+    <h3>Вход собственника</h3>
+    <p class="muted" style="margin:0 0 10px;">Введите PIN-код для доступа к настройкам и редактированию базы.</p>
+    <input type="password" id="pin-input" inputmode="numeric" placeholder="Введите PIN" />
+    <div id="pin-error" style="color:#C53030;font-size:12px;margin-bottom:6px;display:none;">Неверный PIN-код</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="pin-cancel" type="button">Отмена</button>
+      <button class="btn btn-red" id="pin-submit" type="button">Войти</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="confirm-modal">
+  <div class="modal">
+    <h3 id="confirm-title">Подтверждение</h3>
+    <p id="confirm-text" class="muted" style="margin:0 0 14px;"></p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirm-cancel" type="button">Отмена</button>
+      <button class="btn btn-red" id="confirm-ok" type="button">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var STORAGE_KEY = 'coffeecare_tangay_clean_7687_v3';
+  var DEFAULT_PIN = '7687';
+
+  var errBanner = document.getElementById('err-banner');
+  var jsBadge = document.getElementById('js-badge');
+
+  function showError(msg) {
+    if (errBanner) {
+      errBanner.style.display = 'block';
+      errBanner.textContent = 'Ошибка JS: ' + msg;
+    }
+    if (jsBadge) {
+      jsBadge.className = 'badge badge-err';
+      jsBadge.textContent = 'ERR';
+    }
+  }
+
+  window.onerror = function (msg, url, line) {
+    showError(msg + (line ? ' (строка ' + line + ')' : ''));
+  };
+
+  function uid() {
+    return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function todayStr() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function nowTime() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function emptyStateData() {
+    return {
+      pin: DEFAULT_PIN,
+      points: [],
+      staff: [],
+      equipment: [],
+      shifts: {},
+      telegram: { token: '', chatId: '', notifyShift: true, notifyMaintenance: true }
+    };
+  }
+
+  var StorageAdapter = {
+    load: function () {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return emptyStateData();
+        var data = JSON.parse(raw);
+        if (!data || typeof data !== 'object') return emptyStateData();
+        data.pin = data.pin || DEFAULT_PIN;
+        data.points = Array.isArray(data.points) ? data.points : [];
+        data.staff = Array.isArray(data.staff) ? data.staff : [];
+        data.equipment = Array.isArray(data.equipment) ? data.equipment : [];
+        data.shifts = data.shifts && typeof data.shifts === 'object' ? data.shifts : {};
+        data.telegram = data.telegram || { token: '', chatId: '', notifyShift: true, notifyMaintenance: true };
+        return data;
+      } catch (e) {
+        return emptyStateData();
+      }
+    },
+    save: function (data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        showError('Не удалось записать в память: ' + e.message);
+      }
+    },
+    cleanupOldPhotos: function (data) {
+      var cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+      var changed = false;
+      Object.keys(data.shifts).forEach(function (k) {
+        var s = data.shifts[k];
+        if (s && s.photo && s.photoTs && s.photoTs < cutoff) {
+          s.photo = null;
+          changed = true;
+        }
+      });
+      if (changed) StorageAdapter.save(data);
+    }
+  };
+
+  var state = {
+    data: StorageAdapter.load(),
+    isOwner: false,
+    tab: 'shifts',
+    selectedDate: todayStr(),
+    selectedPointId: '',
+    selectedStaff: '',
+    historyDate: todayStr(),
+    subtabMap: {}
+  };
+
+  StorageAdapter.cleanupOldPhotos(state.data);
+
+  if (state.data.points.length > 0) {
+    state.selectedPointId = state.data.points[0].id;
+  }
+  if (state.data.staff.length > 0) {
+    state.selectedStaff = state.data.staff[0].name;
+  }
+
+  function save() {
+    StorageAdapter.save(state.data);
+  }
+
+  function defaultOpenTasks(type) {
+    if (type === 'grinder') {
+      return [
+        { id: 'gr_on', label: 'Включить кофемолку', done: false },
+        { id: 'gr_work', label: 'Проверить, что работает', done: false },
+        { id: 'gr_beans', label: 'Проверить кофе в бункере', done: false }
+      ];
+    }
+    return [
+      { id: 'mc_on', label: 'Включить кофемашину, дождаться прогрева', done: false },
+      { id: 'mc_press', label: 'Проверить давление (помпа 9 бар / пар 1.1–1.2 бар) и отсутствие протечек', done: false },
+      { id: 'mc_taste', label: 'Пролив и дегустация эспрессо (нет кислятины/горечи/застоя)', done: false }
+    ];
+  }
+
+  function defaultCloseTasks(type) {
+    if (type === 'grinder') {
+      return [
+        { id: 'gr_clean', label: 'Очистить рабочую зону вокруг, поддон и корпус', done: false },
+        { id: 'gr_hopper', label: 'Убрать зерно / плотно закрыть бункер', done: false },
+        { id: 'gr_off', label: 'Выключить питание кофемолки', done: false }
+      ];
+    }
+    return [
+      { id: 'mc_chem', label: 'Промывка групп и паровиков с использованием химии', done: false },
+      { id: 'mc_soak', label: 'Замочить холдеры, корзинки и сетки в растворе химии', done: false },
+      { id: 'mc_area', label: 'Вымыть каплесборник, протереть корпус и рабочую зону', done: false },
+      { id: 'mc_safe', label: 'Питание выключено, кран подачи воды перекрыт', done: false }
+    ];
+  }
+
+  function shiftKey(date, eqId) {
+    return date + '__' + eqId;
+  }
+
+  function getOrCreateShift(date, eq) {
+    var k = shiftKey(date, eq.id);
+    if (!state.data.shifts[k]) {
+      state.data.shifts[k] = {
+        date: date,
+        pointId: eq.pointId,
+        eqId: eq.id,
+        openTasks: defaultOpenTasks(eq.type),
+        closeTasks: defaultCloseTasks(eq.type),
+        dose: '',
+        yield: '',
+        time: '',
+        note: '',
+        photo: null,
+        photoTs: null,
+        opened: false,
+        openedBy: '',
+        openedAt: '',
+        closed: false,
+        closedBy: '',
+        closedAt: '',
+        editedAt: ''
+      };
+    } else {
+      var s = state.data.shifts[k];
+      if (!Array.isArray(s.openTasks)) s.openTasks = defaultOpenTasks(eq.type);
+      if (!Array.isArray(s.closeTasks)) s.closeTasks = defaultCloseTasks(eq.type);
+    }
+    return state.data.shifts[k];
+  }
+
+  function daysBetween(dateStr) {
+    if (!dateStr) return null;
+    var target = new Date(dateStr + 'T00:00:00');
+    if (isNaN(target.getTime())) return null;
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return Math.ceil((target.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+  }
+
+  function statusBadgeForDate(dateStr) {
+    var d = daysBetween(dateStr);
+    if (d === null) return '<span class="status-pill pill-warn">Не указано</span>';
+    if (d < 0) return '<span class="status-pill pill-bad">Просрочено (' + Math.abs(d) + ' дн.)</span>';
+    if (d <= 30) return '<span class="status-pill pill-warn">Через ' + d + ' дн.</span>';
+    return '<span class="status-pill pill-ok">Ок (' + d + ' дн.)</span>';
+  }
+
+  function compressImage(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var img = new Image();
+      img.onload = function () {
+        var maxW = 900;
+        var w = img.width;
+        var h = img.height;
+        if (w > maxW) {
+          h = Math.round(h * (maxW / w));
+          w = maxW;
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL('image/jpeg', 0.65));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function openConfirm(title, text, onOk) {
+    var modal = document.getElementById('confirm-modal');
+    document.getElementById('confirm-title').textContent = title;
+    document.getElementById('confirm-text').textContent = text;
+    modal.classList.add('open');
+
+    var okBtn = document.getElementById('confirm-ok');
+    var cancelBtn = document.getElementById('confirm-cancel');
+    function cleanup() {
+      modal.classList.remove('open');
+      okBtn.onclick = null;
+      cancelBtn.onclick = null;
+    }
+    cancelBtn.onclick = cleanup;
+    okBtn.onclick = function () {
+      cleanup();
+      onOk();
+    };
+  }
+
+  function renderHeader() {
+    var roleBtn = document.getElementById('role-btn');
+    if (state.isOwner) {
+      roleBtn.textContent = '🔓 Собственник (выйти)';
+    } else {
+      roleBtn.textContent = '🔒 Войти как собственник';
+    }
+
+    var tabs = document.querySelectorAll('#nav-tabs .tab');
+    tabs.forEach(function (btn) {
+      if (btn.getAttribute('data-tab') === state.tab) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    var footer = document.getElementById('footer-info');
+    footer.textContent =
+      'Тангай.рf · Точек: ' + state.data.points.length +
+      ' · Оборудования: ' + state.data.equipment.length +
+      ' · Сотрудников: ' + state.data.staff.length;
+  }
+
+  function renderEmptyPointsBox() {
+    return (
+      '<div class="empty-box">' +
+      '<h3>Точки ещё не добавлены</h3>' +
+      '<p>База данных чиста и готова к работе. Войдите в режим собственника, чтобы добавить точки, сотрудников и оборудование.</p>' +
+      (state.isOwner
+        ? '<button class="btn btn-red" data-action="go-settings" type="button">⚙️ Перейти в Настройки</button>'
+        : '<button class="btn btn-red" data-action="open-pin" type="button">🔑 Войти как собственник (PIN)</button>') +
+      '</div>'
+    );
+  }
+
+  function renderShiftsTab() {
+    if (state.data.points.length === 0) {
+      return renderEmptyPointsBox();
+    }
+    if (!state.data.points.some(function (p) { return p.id === state.selectedPointId; })) {
+      state.selectedPointId = state.data.points[0].id;
+    }
+
+    var pointOpts = state.data.points.map(function (p) {
+      return '<option value="' + esc(p.id) + '"' + (p.id === state.selectedPointId ? ' selected' : '') + '>' + esc(p.name) + '</option>';
+    }).join('');
+
+    var staffOpts = state.data.staff.length > 0
+      ? state.data.staff.map(function (st) {
+          return '<option value="' + esc(st.name) + '"' + (st.name === state.selectedStaff ? ' selected' : '') + '>' + esc(st.name) + ' (' + esc(st.role) + ')</option>';
+        }).join('')
+      : '<option value="Сотрудник">Сотрудник (добавьте в Настройках)</option>';
+
+    var html =
+      '<div class="card">' +
+      '<div class="row-2">' +
+      '<div><label class="field-label">Точка</label><select id="sel-point">' + pointOpts + '</select></div>' +
+      '<div><label class="field-label">Дата</label><input type="date" id="sel-date" value="' + esc(state.selectedDate) + '" /></div>' +
+      '</div>' +
+      '<label class="field-label">Кто на смене</label>' +
+      '<select id="sel-staff">' + staffOpts + '</select>' +
+      '</div>';
+
+    var eqList = state.data.equipment.filter(function (e) { return e.pointId === state.selectedPointId; });
+    if (eqList.length === 0) {
+      return html + '<div class="empty-box"><h3>На этой точке нет оборудования</h3><p>Добавьте кофемашину или кофемолку в разделе «Настройки».</p></div>';
+    }
+
+    eqList.forEach(function (eq) {
+      var s = getOrCreateShift(state.selectedDate, eq);
+      var sub = state.subtabMap[eq.id] || 'open';
+      var typeName = eq.type === 'grinder' ? 'Кофемолка' : 'Кофемашина';
+
+      html +=
+        '<div class="card">' +
+        '<div class="card-title">' +
+        '<span>' + (eq.type === 'grinder' ? '⚙️ ' : '☕ ') + esc(eq.name) + '</span>' +
+        '<span class="muted">' + typeName + (eq.serial ? ' · S/N: ' + esc(eq.serial) : '') + '</span>' +
+        '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+        (s.opened
+          ? '<span class="status-pill pill-ok">Открыта: ' + esc(s.openedBy) + ' (' + esc(s.openedAt) + ')</span>'
+          : '<span class="status-pill pill-warn">Не открыта</span>') +
+        (s.closed
+          ? '<span class="status-pill pill-ok">Закрыта: ' + esc(s.closedBy) + ' (' + esc(s.closedAt) + ')</span>'
+          : '<span class="status-pill pill-warn">Не закрыта</span>') +
+        (s.editedAt ? '<span class="status-pill pill-warn">Ред. в ' + esc(s.editedAt) + '</span>' : '') +
+        '</div>' +
+        '<div class="subtabs">' +
+        '<button class="subtab ' + (sub === 'open' ? 'active' : '') + '" data-action="subtab" data-eq="' + esc(eq.id) + '" data-sub="open" type="button">☀️ Открытие</button>' +
+        '<button class="subtab ' + (sub === 'close' ? 'active' : '') + '" data-action="subtab" data-eq="' + esc(eq.id) + '" data-sub="close" type="button">🌙 Закрытие</button>' +
+        '</div>';
+
+      if (sub === 'open') {
+        s.openTasks.forEach(function (t, idx) {
+          html +=
+            '<label class="check-row">' +
+            '<input type="checkbox" data-action="toggle-open" data-eq="' + esc(eq.id) + '" data-idx="' + idx + '"' + (t.done ? ' checked' : '') + ' />' +
+            '<span class="check-text">' + esc(t.label) + '</span>' +
+            '</label>';
+        });
+        if (eq.type === 'machine') {
+          html +=
+            '<label class="field-label" style="margin-top:10px;">Калибровка эспрессо (Доза г / Выход г / Время сек)</label>' +
+            '<div class="row-3">' +
+            '<input type="text" placeholder="18 г" value="' + esc(s.dose) + '" data-action="field" data-eq="' + esc(eq.id) + '" data-field="dose" />' +
+            '<input type="text" placeholder="38 г" value="' + esc(s.yield) + '" data-action="field" data-eq="' + esc(eq.id) + '" data-field="yield" />' +
+            '<input type="text" placeholder="27 сек" value="' + esc(s.time) + '" data-action="field" data-eq="' + esc(eq.id) + '" data-field="time" />' +
+            '</div>';
+        }
+        if (!s.opened) {
+          html += '<button class="btn btn-pine btn-block" data-action="confirm-open" data-eq="' + esc(eq.id) + '" type="button">✅ Подтвердить открытие смены</button>';
+        } else if (state.selectedDate === todayStr()) {
+          html += '<button class="btn btn-ghost btn-block" data-action="reopen-open" data-eq="' + esc(eq.id) + '" type="button">✏️ Исправить / Переоткрыть открытие</button>';
+        }
+      } else {
+        s.closeTasks.forEach(function (t, idx) {
+          html +=
+            '<label class="check-row">' +
+            '<input type="checkbox" data-action="toggle-close" data-eq="' + esc(eq.id) + '" data-idx="' + idx + '"' + (t.done ? ' checked' : '') + ' />' +
+            '<span class="check-text">' + esc(t.label) + '</span>' +
+            '</label>';
+        });
+        html +=
+          '<label class="field-label" style="margin-top:8px;">Замечания за смену</label>' +
+          '<textarea placeholder="Например: капает правая группа, шум в кофемолке..." data-action="field" data-eq="' + esc(eq.id) + '" data-field="note">' + esc(s.note) + '</textarea>' +
+          '<label class="field-label">Фото закрытия (обязательно, сжимается автоматически, хранится 30 дней)</label>' +
+          '<input type="file" accept="image/*" capture="environment" data-action="photo" data-eq="' + esc(eq.id) + '" />';
+        if (s.photo) {
+          html += '<img src="' + s.photo + '" class="photo-preview" alt="Фото закрытия" />';
+        }
+        if (!s.closed) {
+          html += '<button class="btn btn-red btn-block" data-action="confirm-close" data-eq="' + esc(eq.id) + '" type="button">🔒 Закрыть смену</button>';
+        } else if (state.selectedDate === todayStr()) {
+          html += '<button class="btn btn-ghost btn-block" data-action="reopen-close" data-eq="' + esc(eq.id) + '" type="button">✏️ Исправить / Переоткрыть закрытие</button>';
+        }
+      }
+
+      html += '</div>';
+    });
+
+    return html;
+  }
+
+  function renderMaintenanceTab() {
+    if (state.data.equipment.length === 0) {
+      return renderEmptyPointsBox();
+    }
+    var html = '<div class="card"><div class="card-title"><span>Плановое ТО оборудования</span></div>';
+    state.data.equipment.forEach(function (eq) {
+      var point = state.data.points.find(function (p) { return p.id === eq.pointId; });
+      html +=
+        '<div class="list-item" style="display:block;">' +
+        '<div class="list-item-title">' + (eq.type === 'grinder' ? '⚙️ ' : '☕ ') + esc(eq.name) + '</div>' +
+        '<div class="list-item-sub">' + esc(point ? point.name : 'Без точки') + (eq.serial ? ' · S/N: ' + esc(eq.serial) : '') + '</div>' +
+        '<div style="margin-top:8px;font-size:13px;">' +
+        '<div style="margin-bottom:4px;">Полное ТО: <b>' + esc(eq.nextFullTO || '—') + '</b> ' + statusBadgeForDate(eq.nextFullTO) + '</div>' +
+        (eq.type === 'grinder'
+          ? '<div>Жернова: <b>' + esc(eq.nextBurrs || '—') + '</b> ' + statusBadgeForDate(eq.nextBurrs) + '</div>'
+          : '<div>Фильтр воды: <b>' + esc(eq.nextFilter || '—') + '</b> ' + statusBadgeForDate(eq.nextFilter) + '</div>') +
+        '</div></div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderHistoryTab() {
+    var html =
+      '<div class="card">' +
+      '<label class="field-label">Выберите дату для просмотра</label>' +
+      '<input type="date" id="history-date" value="' + esc(state.historyDate) + '" />' +
+      '</div>';
+
+    var items = Object.keys(state.data.shifts)
+      .map(function (k) { return state.data.shifts[k]; })
+      .filter(function (s) { return s && s.date === state.historyDate; });
+
+    if (items.length === 0) {
+      return html + '<div class="empty-box"><h3>Записей за ' + esc(state.historyDate) + ' нет</h3><p>Выберите другую дату.</p></div>';
+    }
+
+    items.forEach(function (s) {
+      var eq = state.data.equipment.find(function (e) { return e.id === s.eqId; });
+      var pt = state.data.points.find(function (p) { return p.id === s.pointId; });
+      var doneOpen = (s.openTasks || []).filter(function (t) { return t.done; }).length;
+      var totalOpen = (s.openTasks || []).length;
+      var doneClose = (s.closeTasks || []).filter(function (t) { return t.done; }).length;
+      var totalClose = (s.closeTasks || []).length;
+
+      html +=
+        '<div class="card">' +
+        '<div class="card-title"><span>' + esc(eq ? eq.name : 'Оборудование') + '</span><span class="muted">' + esc(pt ? pt.name : '') + '</span></div>' +
+        '<div style="font-size:13px;line-height:1.5;">' +
+        'Открытие: <b>' + (s.opened ? esc(s.openedBy) + ' (' + esc(s.openedAt) + ')' : 'не подтверждено') + '</b> · пунктов: ' + doneOpen + '/' + totalOpen + '<br/>' +
+        'Закрытие: <b>' + (s.closed ? esc(s.closedBy) + ' (' + esc(s.closedAt) + ')' : 'не подтверждено') + '</b> · пунктов: ' + doneClose + '/' + totalClose + '<br/>' +
+        (s.dose || s.yield || s.time ? 'Калибровка: <b>' + esc(s.dose) + ' / ' + esc(s.yield) + ' / ' + esc(s.time) + '</b><br/>' : '') +
+        (s.note ? 'Замечание: <b style="color:#9E1F24;">' + esc(s.note) + '</b><br/>' : '') +
+        (s.editedAt ? 'Редактировалось в <b>' + esc(s.editedAt) + '</b><br/>' : '') +
+        '</div>' +
+        (s.photo ? '<img src="' + s.photo + '" class="photo-preview" alt="Фото" />' : '') +
+        '</div>';
+    });
+    return html;
+  }
+
+  function buildReportText() {
+    var d = todayStr();
+    var lines = ['ОТЧЁТ ТАНГАЙ.РФ (' + d + ')'];
+    lines.push('Точек: ' + state.data.points.length + ', оборудования: ' + state.data.equipment.length);
+    var issues = [];
+    state.data.equipment.forEach(function (eq) {
+      var pt = state.data.points.find(function (p) { return p.id === eq.pointId; });
+      var s = state.data.shifts[shiftKey(d, eq.id)];
+      var label = (pt ? pt.name + ' / ' : '') + eq.name;
+      if (!s || !s.opened) issues.push('• ' + label + ': не открыта смена');
+      if (!s || !s.closed) issues.push('• ' + label + ': не закрыта смена');
+      if (s && s.note) issues.push('• ' + label + ': замечание — ' + s.note);
+      if (s && s.closeTasks) {
+        var soak = s.closeTasks.find(function (t) { return t.id === 'mc_soak'; });
+        if (soak && !soak.done) issues.push('• ' + label + ': не замочены холдеры');
+      }
+      var dto = daysBetween(eq.nextFullTO);
+      if (dto !== null && dto <= 30) issues.push('• ' + label + ': скоро/просрочено полное ТО (' + eq.nextFullTO + ')');
+    });
+    if (issues.length === 0) {
+      lines.push('Замечаний и просрочек нет ✅');
+    } else {
+      lines.push('Требует внимания:');
+      issues.forEach(function (i) { lines.push(i); });
+    }
+    return lines.join('\n');
+  }
+
+  function renderReportTab() {
+    var text = buildReportText();
+    return (
+      '<div class="card">' +
+      '<div class="card-title"><span>Отчёт для собственника</span></div>' +
+      '<pre style="white-space:pre-wrap;font-family:inherit;font-size:13px;background:#FAF8F3;padding:12px;border-radius:10px;border:1px solid #EAE4D7;margin-bottom:12px;">' + esc(text) + '</pre>' +
+      '<div class="row-2 no-print">' +
+      '<button class="btn btn-pine" data-action="copy-report" type="button">📋 Скопировать текст</button>' +
+      '<button class="btn btn-ghost" data-action="print-report" type="button">🖨 Печать / PDF</button>' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderSettingsTab() {
+    if (!state.isOwner) {
+      return (
+        '<div class="empty-box">' +
+        '<h3>Раздел только для собственника</h3>' +
+        '<p>Введите PIN-код собственника, чтобы управлять точками, сотрудниками, оборудованием и бэкапами.</p>' +
+        '<button class="btn btn-red" data-action="open-pin" type="button">🔑 Войти как собственник</button>' +
+        '</div>'
+      );
+    }
+
+    var pointsList = state.data.points.map(function (p) {
+      return (
+        '<div class="list-item">' +
+        '<div class="list-item-main"><div class="list-item-title">' + esc(p.name) + '</div><div class="list-item-sub">' + esc(p.address || '') + '</div></div>' +
+        '<button class="btn btn-bad btn-sm" data-action="del-point" data-id="' + esc(p.id) + '" type="button">Удалить</button>' +
+        '</div>'
+      );
+    }).join('');
+
+    var staffList = state.data.staff.map(function (st) {
+      return (
+        '<div class="list-item">' +
+        '<div class="list-item-main"><div class="list-item-title">' + esc(st.name) + '</div><div class="list-item-sub">' + esc(st.role) + '</div></div>' +
+        '<button class="btn btn-bad btn-sm" data-action="del-staff" data-id="' + esc(st.id) + '" type="button">Удалить</button>' +
+        '</div>'
+      );
+    }).join('');
+
+    var eqPointOpts = state.data.points.map(function (p) {
+      return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
+    }).join('');
+
+    var eqList = state.data.equipment.map(function (eq) {
+      var pt = state.data.points.find(function (p) { return p.id === eq.pointId; });
+      return (
+        '<div class="list-item">' +
+        '<div class="list-item-main">' +
+        '<div class="list-item-title">' + (eq.type === 'grinder' ? '⚙️ ' : '☕ ') + esc(eq.name) + '</div>' +
+        '<div class="list-item-sub">' + esc(pt ? pt.name : 'Без точки') + (eq.serial ? ' · S/N: ' + esc(eq.serial) : '') + '</div>' +
+        '</div>' +
+        '<button class="btn btn-bad btn-sm" data-action="del-eq" data-id="' + esc(eq.id) + '" type="button">Удалить</button>' +
+        '</div>'
+      );
+    }).join('');
+
+    return (
+      '<div class="card">' +
+      '<div class="card-title"><span>📍 Точки (' + state.data.points.length + ')</span></div>' +
+      pointsList +
+      '<input type="text" id="new-point-name" placeholder="Название точки" />' +
+      '<input type="text" id="new-point-addr" placeholder="Адрес / примечание" />' +
+      '<button class="btn btn-red btn-block" data-action="add-point" type="button">+ Добавить</button>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '<div class="card-title"><span>👥 Сотрудники (' + state.data.staff.length + ')</span></div>' +
+      staffList +
+      '<input type="text" id="new-staff-name" placeholder="Имя" />' +
+      '<select id="new-staff-role">' +
+      '<option value="Бариста">Бариста</option>' +
+      '<option value="Бармен">Бармен</option>' +
+      '<option value="Старший бармен">Старший бармен</option>' +
+      '</select>' +
+      '<button class="btn btn-pine btn-block" data-action="add-staff" type="button">+ Добавить</button>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '<div class="card-title"><span>☕ Оборудование (' + state.data.equipment.length + ')</span></div>' +
+      eqList +
+      (state.data.points.length === 0
+        ? '<p class="muted">Сначала добавьте хотя бы одну точку выше.</p>'
+        : '<select id="new-eq-point">' + eqPointOpts + '</select>' +
+          '<select id="new-eq-type"><option value="machine">Кофемашина</option><option value="grinder">Кофемолка</option></select>' +
+          '<input type="text" id="new-eq-name" placeholder="Модель (напр. La Marzocco GB5)" />' +
+          '<input type="text" id="new-eq-serial" placeholder="Серийный номер" />' +
+          '<div class="row-2">' +
+          '<div><label class="field-label">Дата след. полного ТО</label><input type="date" id="new-eq-to" /></div>' +
+          '<div><label class="field-label">Фильтр воды / Жернова</label><input type="date" id="new-eq-sub" /></div>' +
+          '</div>' +
+          '<button class="btn btn-red btn-block" data-action="add-eq" type="button">+ Добавить оборудование</button>') +
+      '</div>' +
+
+      '<div class="card">' +
+      '<div class="card-title"><span>🔐 PIN-код собственника</span></div>' +
+      '<input type="password" id="new-pin" inputmode="numeric" placeholder="Новый PIN (сейчас ' + esc(state.data.pin) + ')" />' +
+      '<button class="btn btn-pine btn-block" data-action="save-pin" type="button">Сохранить PIN</button>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '<div class="card-title"><span>🤖 Уведомления Telegram</span></div>' +
+      '<input type="text" id="tg-token" placeholder="Bot Token" value="' + esc(state.data.telegram.token) + '" />' +
+      '<input type="text" id="tg-chat" placeholder="Chat ID" value="' + esc(state.data.telegram.chatId) + '" />' +
+      '<button class="btn btn-pine btn-block" data-action="save-tg" type="button">Сохранить настройки Telegram</button>' +
+      '</div>' +
+
+      '<div class="card">' +
+      '<div class="card-title"><span>💾 Резервная копия (JSON)</span></div>' +
+      '<div class="row-2">' +
+      '<button class="btn btn-ghost" data-action="export-json" type="button">Скачать JSON</button>' +
+      '<label class="btn btn-ghost" style="cursor:pointer;">Загрузить JSON<input type="file" id="import-json" accept="application/json" style="display:none;" /></label>' +
+      '</div>' +
+      '</div>'
+    );
+  }
+
+  function render() {
+    renderHeader();
+    var app = document.getElementById('app');
+    if (state.tab === 'shifts') app.innerHTML = renderShiftsTab();
+    else if (state.tab === 'maintenance') app.innerHTML = renderMaintenanceTab();
+    else if (state.tab === 'history') app.innerHTML = renderHistoryTab();
+    else if (state.tab === 'report') app.innerHTML = renderReportTab();
+    else if (state.tab === 'settings') app.innerHTML = renderSettingsTab();
+  }
+
+  function openPinModal() {
+    document.getElementById('pin-input').value = '';
+    document.getElementById('pin-error').style.display = 'none';
+    document.getElementById('pin-modal').classList.add('open');
+    setTimeout(function () { document.getElementById('pin-input').focus(); }, 100);
+  }
+
+  document.getElementById('role-btn').addEventListener('click', function () {
+    if (state.isOwner) {
+      state.isOwner = false;
+      render();
+    } else {
+      openPinModal();
+    }
+  });
+
+  document.getElementById('pin-cancel').addEventListener('click', function () {
+    document.getElementById('pin-modal').classList.remove('open');
+  });
+
+  document.getElementById('pin-submit').addEventListener('click', function () {
+    var val = document.getElementById('pin-input').value.trim();
+    if (val === state.data.pin) {
+      state.isOwner = true;
+      document.getElementById('pin-modal').classList.remove('open');
+      render();
+    } else {
+      document.getElementById('pin-error').style.display = 'block';
+    }
+  });
+
+  document.getElementById('nav-tabs').addEventListener('click', function (e) {
+    var btn = e.target.closest('.tab');
+    if (!btn) return;
+    state.tab = btn.getAttribute('data-tab');
+    render();
+  });
+
+  document.getElementById('app').addEventListener('click', function (e) {
+    var el = e.target.closest('[data-action]');
+    if (!el) return;
+    var act = el.getAttribute('data-action');
+
+    if (act === 'open-pin') return openPinModal();
+    if (act === 'go-settings') { state.tab = 'settings'; return render(); }
+
+    if (act === 'subtab') {
+      state.subtabMap[el.getAttribute('data-eq')] = el.getAttribute('data-sub');
+      return render();
+    }
+
+    if (act === 'confirm-open') {
+      var eqId = el.getAttribute('data-eq');
+      var eq = state.data.equipment.find(function (x) { return x.id === eqId; });
+      if (!eq) return;
+      var s = getOrCreateShift(state.selectedDate, eq);
+      s.opened = true;
+      s.openedBy = state.selectedStaff || 'Сотрудник';
+      s.openedAt = nowTime();
+      save();
+      return render();
+    }
+
+    if (act === 'reopen-open') {
+      var eqId2 = el.getAttribute('data-eq');
+      var eq2 = state.data.equipment.find(function (x) { return x.id === eqId2; });
+      if (!eq2) return;
+      var s2 = getOrCreateShift(state.selectedDate, eq2);
+      s2.opened = false;
+      s2.editedAt = nowTime();
+      save();
+      return render();
+    }
+
+    if (act === 'confirm-close') {
+      var eqId3 = el.getAttribute('data-eq');
+      var eq3 = state.data.equipment.find(function (x) { return x.id === eqId3; });
+      if (!eq3) return;
+      var s3 = getOrCreateShift(state.selectedDate, eq3);
+      if (!s3.photo) {
+        return openConfirm('Нужно фото', 'Прикрепите фото закрытия смены перед подтверждением.', function () {});
+      }
+      s3.closed = true;
+      s3.closedBy = state.selectedStaff || 'Сотрудник';
+      s3.closedAt = nowTime();
+      save();
+      return render();
+    }
+
+    if (act === 'reopen-close') {
+      var eqId4 = el.getAttribute('data-eq');
+      var eq4 = state.data.equipment.find(function (x) { return x.id === eqId4; });
+      if (!eq4) return;
+      var s4 = getOrCreateShift(state.selectedDate, eq4);
+      s4.closed = false;
+      s4.editedAt = nowTime();
+      save();
+      return render();
+    }
+
+    if (act === 'add-point') {
+      var name = document.getElementById('new-point-name').value.trim();
+      var addr = document.getElementById('new-point-addr').value.trim();
+      if (!name) return;
+      var np = { id: uid(), name: name, address: addr };
+      state.data.points.push(np);
+      if (!state.selectedPointId) state.selectedPointId = np.id;
+      save();
+      return render();
+    }
+
+    if (act === 'del-point') {
+      var pid = el.getAttribute('data-id');
+      return openConfirm('Удалить точку?', 'Связанное оборудование также будет удалено.', function () {
+        state.data.points = state.data.points.filter(function (p) { return p.id !== pid; });
+        state.data.equipment = state.data.equipment.filter(function (eq) { return eq.pointId !== pid; });
+        if (state.selectedPointId === pid) state.selectedPointId = state.data.points[0] ? state.data.points[0].id : '';
+        save();
+        render();
+      });
+    }
+
+    if (act === 'add-staff') {
+      var sname = document.getElementById('new-staff-name').value.trim();
+      var srole = document.getElementById('new-staff-role').value;
+      if (!sname) return;
+      state.data.staff.push({ id: uid(), name: sname, role: srole });
+      if (!state.selectedStaff) state.selectedStaff = sname;
+      save();
+      return render();
+    }
+
+    if (act === 'del-staff') {
+      var sid = el.getAttribute('data-id');
+      state.data.staff = state.data.staff.filter(function (st) { return st.id !== sid; });
+      save();
+      return render();
+    }
+
+    if (act === 'add-eq') {
+      var ep = document.getElementById('new-eq-point').value;
+      var et = document.getElementById('new-eq-type').value;
+      var en = document.getElementById('new-eq-name').value.trim();
+      var es = document.getElementById('new-eq-serial').value.trim();
+      var eto = document.getElementById('new-eq-to').value;
+      var esub = document.getElementById('new-eq-sub').value;
+      if (!en || !ep) return;
+      state.data.equipment.push({
+        id: uid(),
+        pointId: ep,
+        type: et,
+        name: en,
+        serial: es,
+        nextFullTO: eto,
+        nextFilter: et === 'machine' ? esub : '',
+        nextBurrs: et === 'grinder' ? esub : ''
+      });
+      save();
+      return render();
+    }
+
+    if (act === 'del-eq') {
+      var eid = el.getAttribute('data-id');
+      state.data.equipment = state.data.equipment.filter(function (eq) { return eq.id !== eid; });
+      save();
+      return render();
+    }
+
+    if (act === 'save-pin') {
+      var npin = document.getElementById('new-pin').value.trim();
+      if (npin.length >= 4) {
+        state.data.pin = npin;
+        save();
+        render();
+      }
+      return;
+    }
+
+    if (act === 'save-tg') {
+      state.data.telegram.token = document.getElementById('tg-token').value.trim();
+      state.data.telegram.chatId = document.getElementById('tg-chat').value.trim();
+      save();
+      return render();
+    }
+
+    if (act === 'export-json') {
+      var blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tangay_backup_' + todayStr() + '.json';
+      a.click();
+      return;
+    }
+
+    if (act === 'copy-report') {
+      var txt = buildReportText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt);
+      }
+      return;
+    }
+
+    if (act === 'print-report') {
+      window.print();
+    }
+  });
+
+  document.getElementById('app').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.id === 'sel-point') { state.selectedPointId = t.value; return render(); }
+    if (t.id === 'sel-date') { state.selectedDate = t.value; return render(); }
+    if (t.id === 'sel-staff') { state.selectedStaff = t.value; return; }
+    if (t.id === 'history-date') { state.historyDate = t.value; return render(); }
+
+    if (t.id === 'import-json' && t.files && t.files[0]) {
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          var parsed = JSON.parse(ev.target.result);
+          if (parsed && typeof parsed === 'object') {
+            state.data = parsed;
+            save();
+            render();
+          }
+        } catch (err) {
+          showError('Ошибка чтения JSON файла');
+        }
+      };
+      reader.readAsText(t.files[0]);
+      return;
+    }
+
+    var act = t.getAttribute('data-action');
+    if (act === 'toggle-open' || act === 'toggle-close') {
+      var eqId = t.getAttribute('data-eq');
+      var idx = parseInt(t.getAttribute('data-idx'), 10);
+      var eq = state.data.equipment.find(function (x) { return x.id === eqId; });
+      if (!eq) return;
+      var s = getOrCreateShift(state.selectedDate, eq);
+      if (act === 'toggle-open') s.openTasks[idx].done = t.checked;
+      else s.closeTasks[idx].done = t.checked;
+      save();
+      return;
+    }
+
+    if (act === 'photo' && t.files && t.files[0]) {
+      var eqIdP = t.getAttribute('data-eq');
+      var eqP = state.data.equipment.find(function (x) { return x.id === eqIdP; });
+      if (!eqP) return;
+      compressImage(t.files[0], function (dataUrl) {
+        var sP = getOrCreateShift(state.selectedDate, eqP);
+        sP.photo = dataUrl;
+        sP.photoTs = Date.now();
+        save();
+        render();
+      });
+    }
+  });
+
+  document.getElementById('app').addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.getAttribute('data-action') === 'field') {
+      var eqId = t.getAttribute('data-eq');
+      var field = t.getAttribute('data-field');
+      var eq = state.data.equipment.find(function (x) { return x.id === eqId; });
+      if (!eq) return;
+      var s = getOrCreateShift(state.selectedDate, eq);
+      s[field] = t.value;
+      save();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
