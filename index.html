@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Журнал учёта оборудования — Тангай.рf</title>
+  <title>Журнал учёта оборудования — Тангай.рф</title>
   <style>
     :root {
       --red: #9E1F24;
@@ -278,7 +278,7 @@
 
 <main class="container" id="app"></main>
 
-<footer class="footer" id="footer-info">Тангай.рф · Локальное хранение</footer>
+<footer class="footer" id="footer-info">Тангай.рф · Облачная синхронизация Firebase</footer>
 
 <div class="modal-backdrop" id="pin-modal">
   <div class="modal">
@@ -304,10 +304,29 @@
   </div>
 </div>
 
-<script>
-(function () {
-  var STORAGE_KEY = 'coffeecare_tangay_clean_7687_v3';
-  var DEFAULT_PIN = '7687';
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const STORAGE_KEY = 'coffeecare_tangay_fb_7687_v3';
+  const DEFAULT_PIN = '7687';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA-hhQdxbL5dSNc7MzRfduQ1CJvRNDQOPI",
+    authDomain: "eklist-32f98.firebaseapp.com",
+    projectId: "eklist-32f98",
+    storageBucket: "eklist-32f98.firebasestorage.app",
+    messagingSenderId: "434417994833",
+    appId: "1:434417994833:web:279b27d3de2df38e32fc70",
+    measurementId: "G-GF62JZG1TH"
+  };
+
+  const fbApp = initializeApp(firebaseConfig);
+  const db = getFirestore(fbApp);
+  const SYNC_DOC_ID = "tangay_checklist_main";
+  const syncRef = doc(db, "checklists", SYNC_DOC_ID);
+
+  let isRemotePush = false;
 
   var errBanner = document.getElementById('err-banner');
   var jsBadge = document.getElementById('js-badge');
@@ -421,9 +440,34 @@
     state.selectedStaff = state.data.staff[0].name;
   }
 
+  async function syncToFirebase(payload) {
+    if (isRemotePush) return;
+    try {
+      await setDoc(syncRef, {
+        data: payload,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    } catch (e) {
+      console.warn("Синхронизация облака пропущена:", e);
+    }
+  }
+
   function save() {
     StorageAdapter.save(state.data);
+    syncToFirebase(state.data);
   }
+
+  onSnapshot(syncRef, function (snap) {
+    if (!snap.exists()) return;
+    const docData = snap.data();
+    if (docData && docData.data && docData.data.points) {
+      isRemotePush = true;
+      state.data = docData.data;
+      StorageAdapter.save(state.data);
+      render();
+      isRemotePush = false;
+    }
+  });
 
   function defaultOpenTasks(type) {
     if (type === 'grinder') {
@@ -871,7 +915,7 @@
       '<div class="card-title"><span>☕ Оборудование (' + state.data.equipment.length + ')</span></div>' +
       eqList +
       (state.data.points.length === 0
-        ? '<p class="muted">Сначала добавьте хотя бы одну точку выше.</p>'
+        ? '<p class="muted">Сначала добавьте хотя бы одну точку выше.</p>' +
         : '<select id="new-eq-point">' + eqPointOpts + '</select>' +
           '<select id="new-eq-type"><option value="machine">Кофемашина</option><option value="grinder">Кофемолка</option></select>' +
           '<input type="text" id="new-eq-name" placeholder="Модель (напр. La Marzocco GB5)" />' +
@@ -1189,7 +1233,6 @@
   });
 
   render();
-})();
 </script>
 </body>
 </html>
